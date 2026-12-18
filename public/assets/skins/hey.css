@@ -1,0 +1,116 @@
+/* Sanctum Calendar — HEY Bold (Invoicing/Tasks/CRM parity). VISUAL-SPEC §10.
+   High contrast, stamp frames on cards/drawers/buttons (never on event blocks), electric blue accent.
+   Fonts (Fraunces + IBM Plex Sans) are loaded by layout.php only while this skin is active. */
+
+html[data-skin-comp="hey"] {
+    /* 10.1 base tokens */
+    --cal-bg-app: #e9edf3;
+    --cal-bg-surface: #ffffff;
+    --cal-bg-soft: #ffffff;
+    --cal-bg-elevated: #ffffff;
+    --cal-bg-input: #ffffff;
+    --cal-border-subtle: #000000;
+    --cal-border-strong: #000000;
+    --cal-text-primary: #000000;
+    --cal-text-secondary: #111111;
+    --cal-text-muted: #444444;
+    --cal-accent: #0047ff;
+    --cal-accent-soft: #e8f0ff;
+    --cal-accent-hover: #0036cc;
+    --cal-accent-rgb: 0, 71, 255;
+    --cal-on-accent: #ffffff;
+    --cal-shadow-sm: 2px 2px 0 rgba(0, 0, 0, 0.12);
+    --cal-shadow-md: 3px 3px 0 rgba(0, 0, 0, 0.14);
+    --cal-radius: 12px;
+    --cal-radius-sm: 8px;
+
+    /* 10.2 calendar-only tokens */
+    --cal-today-bg: #0047ff;
+    --cal-today-fg: #ffffff;
+    --cal-now: #e5252a;
+    --cal-grid-line: rgba(0, 0, 0, 0.08);
+    --cal-grid-hour: rgba(0, 0, 0, 0.16);
+    --cal-ev-fill-pct: 14%;
+    --cal-ev-rail-w: 3px;
+    --cal-ev-radius: 6px;
+    --cal-hold-hatch: rgba(0, 71, 255, 0.16);
+    --cal-ghost-bg: rgba(0, 0, 0, 0.05);
+    --cal-ghost-fg: #444444;
+    --cal-ok: #0a7a3d;
+    --cal-danger: #c8102e;
+    --cal-focus-ring: 0 0 0 3px #e8f0ff, 0 0 0 5px #0047ff;
+
+    /* 10.3 event palette — bright primaries */
+    --cal-ev-1: #0047ff;
+    --cal-ev-2: #d1242f;
+    --cal-ev-3: #16804f;
+    --cal-ev-4: #b35c00;
+    --cal-ev-5: #6e3ad6;
+    --cal-ev-6: #00777a;
+}
+
+html[data-skin-comp="hey"] body {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+html[data-skin-comp="hey"] .page-header__title,
+html[data-skin-comp="hey"] .cal-brand,
+html[data-skin-comp="hey"] .cal-login__brand {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+html[data-skin-comp="hey"] .page-header__title {
+    font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+    line-height: 1.05;
+}
+
+html[data-skin-comp="hey"] .cal-navbar {
+    border-bottom: 2px solid var(--cal-border-strong);
+}
+
+html[data-skin-comp="hey"] .cal-navbar .nav-link.active {
+    border-bottom: 3px solid var(--cal-accent);
+}
+
+/* Stamp frames: cards, drawers, proposal cards, modals, toasts, skin cards. */
+html[data-skin-comp="hey"] .cal-card,
+html[data-skin-comp="hey"] .card,
+html[data-skin-comp="hey"] .cal-proposal,
+html[data-skin-comp="hey"] .cal-skin-card,
+html[data-skin-comp="hey"] .cal-toast,
+html[data-skin-comp="hey"] .modal-content {
+    border: 2px solid var(--cal-border-strong);
+    box-shadow: var(--cal-shadow-sm);
+}
+
+html[data-skin-comp="hey"] #cal-drawer {
+    box-shadow: var(--cal-shadow-md);
+}
+
+/* Buttons: pill, 2px frame. */
+html[data-skin-comp="hey"] .btn-primary,
+html[data-skin-comp="hey"] .btn-outline-primary,
+html[data-skin-comp="hey"] .btn-outline-secondary,
+html[data-skin-comp="hey"] .btn-outline {
+    border-width: 2px;
+    border-radius: 999px;
+    font-weight: 700;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+}
+
+html[data-skin-comp="hey"] .form-control,
+html[data-skin-comp="hey"] .form-select {
+    border: 2px solid var(--cal-border-strong);
+}
+
+html[data-skin-comp="hey"] .cal-settings-tabs .nav-link {
+    font-weight: 700;
+}
+
+/* Guardrail §10.5.4: never stamp-frame event blocks. */
+html[data-skin-comp="hey"] .cal-ev {
+    box-shadow: none;
+}

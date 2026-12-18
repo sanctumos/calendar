@@ -1,0 +1,993 @@
+/*
+ * Sanctum Calendar — shared structural styles.
+ * Contract: docs/VISUAL-SPEC.md. This file consumes ONLY --cal-* tokens declared by
+ * assets/skins/<slug>.css (no hard-coded colours). Breakpoints are mobile-first:
+ * <768 (base) · 768–991 · 992–1199 · ≥1200.
+ */
+
+/* ------------------------------------------------------------------ Bootstrap bridge */
+html[data-skin-comp] {
+    --bs-body-bg: var(--cal-bg-app);
+    --bs-body-color: var(--cal-text-primary);
+    --bs-secondary-color: var(--cal-text-muted);
+    --bs-tertiary-bg: var(--cal-bg-soft);
+    --bs-border-color: var(--cal-border-subtle);
+    --bs-border-radius: var(--cal-radius-sm);
+    --bs-border-radius-lg: var(--cal-radius);
+    --bs-link-color: var(--cal-accent);
+    --bs-link-color-rgb: var(--cal-accent-rgb);
+    --bs-link-hover-color: var(--cal-accent-hover);
+    --bs-emphasis-color: var(--cal-text-primary);
+    --bs-heading-color: var(--cal-text-primary);
+    --cal-gap: 1rem;
+    --cal-drawer-w: 420px;
+    --cal-rail-w: 0px;
+    --cal-amy-size: 56px;
+    --cal-amy-offset: 16px;
+    --cal-nav-h: 56px;
+}
+
+body.cal-app {
+    background: var(--cal-bg-app);
+    color: var(--cal-text-primary);
+    min-height: 100vh;
+}
+
+.cal-skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    z-index: 2000;
+    padding: 0.4rem 0.75rem;
+    background: var(--cal-bg-elevated);
+    color: var(--cal-text-primary);
+    border: 2px solid var(--cal-border-strong);
+}
+
+:where(.cal-app) :focus-visible {
+    outline: none;
+    box-shadow: var(--cal-focus-ring);
+}
+
+.text-muted,
+.cal-muted {
+    color: var(--cal-text-muted) !important;
+}
+
+/* Primary actions use the accent. Event colours and selected event states never do (§10.5.1). */
+.btn-primary {
+    --bs-btn-bg: var(--cal-accent);
+    --bs-btn-border-color: var(--cal-accent);
+    --bs-btn-color: var(--cal-on-accent);
+    --bs-btn-hover-bg: var(--cal-accent-hover);
+    --bs-btn-hover-border-color: var(--cal-accent-hover);
+    --bs-btn-hover-color: var(--cal-on-accent);
+    --bs-btn-active-bg: var(--cal-accent-hover);
+    --bs-btn-active-border-color: var(--cal-accent-hover);
+    --bs-btn-active-color: var(--cal-on-accent);
+    --bs-btn-disabled-bg: var(--cal-accent);
+    --bs-btn-disabled-border-color: var(--cal-accent);
+    --bs-btn-disabled-color: var(--cal-on-accent);
+    --bs-btn-focus-box-shadow: var(--cal-focus-ring);
+}
+
+.btn-outline-primary,
+.btn-outline,
+.btn-outline-secondary {
+    --bs-btn-color: var(--cal-text-primary);
+    --bs-btn-border-color: var(--cal-border-strong);
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-bg: var(--cal-accent-soft);
+    --bs-btn-hover-color: var(--cal-text-primary);
+    --bs-btn-hover-border-color: var(--cal-border-strong);
+    --bs-btn-active-bg: var(--cal-accent-soft);
+    --bs-btn-active-color: var(--cal-text-primary);
+    --bs-btn-active-border-color: var(--cal-border-strong);
+    --bs-btn-focus-box-shadow: var(--cal-focus-ring);
+}
+
+.btn-link {
+    --bs-btn-color: var(--cal-text-secondary);
+    --bs-btn-hover-color: var(--cal-text-primary);
+}
+
+.btn-danger,
+.cal-btn-danger {
+    --bs-btn-bg: var(--cal-danger);
+    --bs-btn-border-color: var(--cal-danger);
+    --bs-btn-color: var(--cal-bg-surface);
+    --bs-btn-hover-bg: var(--cal-danger);
+    --bs-btn-hover-border-color: var(--cal-danger);
+    --bs-btn-hover-color: var(--cal-bg-surface);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--cal-bg-input);
+    color: var(--cal-text-primary);
+    border-color: var(--cal-border-strong);
+    border-radius: var(--cal-radius-sm);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--cal-bg-input);
+    color: var(--cal-text-primary);
+    border-color: var(--cal-border-strong);
+    box-shadow: var(--cal-focus-ring);
+}
+
+.form-label,
+.form-text {
+    color: var(--cal-text-secondary);
+}
+
+.form-check-input:checked {
+    background-color: var(--cal-accent);
+    border-color: var(--cal-accent);
+}
+
+.invalid-feedback,
+.cal-field-error {
+    color: var(--cal-danger);
+}
+
+.alert.cal-alert {
+    background: var(--cal-bg-surface);
+    color: var(--cal-text-primary);
+    border: 1px solid var(--cal-border-strong);
+    border-left: 4px solid var(--cal-border-strong);
+    border-radius: var(--cal-radius-sm);
+}
+
+.alert-success.cal-alert { border-left-color: var(--cal-ok); }
+.alert-danger.cal-alert { border-left-color: var(--cal-danger); }
+
+/* ------------------------------------------------------------------ Navbar (§2.4) */
+.cal-navbar {
+    background: var(--cal-bg-surface);
+    border-bottom: 1px solid var(--cal-border-strong);
+    min-height: var(--cal-nav-h);
+    --bs-navbar-color: var(--cal-text-secondary);
+    --bs-navbar-hover-color: var(--cal-text-primary);
+    --bs-navbar-active-color: var(--cal-text-primary);
+    --bs-navbar-brand-color: var(--cal-text-primary);
+    --bs-navbar-brand-hover-color: var(--cal-text-primary);
+}
+
+.cal-navbar .nav-link {
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+}
+
+.cal-navbar .nav-link.active {
+    border-bottom-color: var(--cal-border-strong);
+}
+
+.cal-brand {
+    font-weight: 700;
+}
+
+.cal-brand__mark {
+    color: var(--cal-accent);
+}
+
+.cal-nav-badge {
+    background: var(--cal-accent);
+    color: var(--cal-on-accent);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    vertical-align: 0.1em;
+}
+
+.cal-nav-badge--urgent {
+    background: var(--cal-danger);
+    color: var(--cal-bg-surface);
+}
+
+.cal-nav-badge[hidden] {
+    display: none !important;
+}
+
+.cal-navbar-toggler {
+    position: relative;
+    border-color: var(--cal-border-strong);
+}
+
+/* 6px dot while pending > 0 so the count is never hidden by the collapse (§2.4). */
+.cal-navbar-toggler[data-pending-dot="1"]::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cal-danger);
+}
+
+.cal-navbar .dropdown-menu {
+    background: var(--cal-bg-elevated);
+    border: 1px solid var(--cal-border-strong);
+    box-shadow: var(--cal-shadow-md);
+    --bs-dropdown-link-color: var(--cal-text-primary);
+    --bs-dropdown-link-hover-bg: var(--cal-accent-soft);
+    --bs-dropdown-link-hover-color: var(--cal-text-primary);
+}
+
+.cal-user-menu__meta {
+    color: var(--cal-text-muted);
+    font-size: 0.85rem;
+}
+
+/* ------------------------------------------------------------------ Page header & cards */
+.cal-main {
+    padding: var(--cal-gap) 0.75rem calc(var(--cal-amy-size) + 2rem);
+}
+
+.cal-flashes {
+    padding-top: 0.75rem;
+}
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.page-header__title {
+    margin: 0;
+    color: var(--cal-text-primary);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.page-header__subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--cal-text-muted);
+    font-size: 0.95rem;
+}
+
+.cal-card,
+.card {
+    background: var(--cal-bg-surface);
+    color: var(--cal-text-primary);
+    border: 1px solid var(--cal-border-subtle);
+    border-radius: var(--cal-radius);
+    box-shadow: var(--cal-shadow-sm);
+}
+
+.cal-card__body {
+    padding: 1.1rem 1.25rem;
+}
+
+.cal-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--cal-text-primary);
+}
+
+.cal-settings-tabs {
+    --bs-nav-tabs-border-color: var(--cal-border-strong);
+    --bs-nav-tabs-link-active-bg: var(--cal-bg-surface);
+    --bs-nav-tabs-link-active-color: var(--cal-text-primary);
+    --bs-nav-tabs-link-active-border-color: var(--cal-border-strong) var(--cal-border-strong) var(--cal-bg-surface);
+    --bs-nav-link-color: var(--cal-text-secondary);
+    --bs-nav-link-hover-color: var(--cal-text-primary);
+    margin-bottom: 1.25rem;
+}
+
+.cal-settings-tabs .nav-link.active {
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ Login shell */
+.cal-login-page .cal-main {
+    padding: 0;
+}
+
+.cal-login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+}
+
+.cal-login__card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.cal-login__brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+}
+
+/* ------------------------------------------------------------------ Shared drawer (§5) */
+#cal-drawer {
+    background: var(--cal-bg-elevated);
+    color: var(--cal-text-primary);
+    box-shadow: var(--cal-shadow-md);
+    --bs-offcanvas-bg: var(--cal-bg-elevated);
+    --bs-offcanvas-color: var(--cal-text-primary);
+    --bs-offcanvas-width: var(--cal-drawer-w);
+}
+
+/* Base (<768): full-height bottom sheet. */
+#cal-drawer.offcanvas-end {
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border-left: 0;
+    border-top: 2px solid var(--cal-border-strong);
+    transform: translateY(100%);
+}
+
+#cal-drawer.offcanvas-end.showing,
+#cal-drawer.offcanvas-end.show:not(.hiding) {
+    transform: none;
+}
+
+#cal-drawer .offcanvas-header {
+    border-bottom: 1px solid var(--cal-border-subtle);
+}
+
+#cal-drawer .offcanvas-body {
+    text-transform: none;
+}
+
+.cal-drawer__footer {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--cal-bg-elevated);
+    border-top: 1px solid var(--cal-border-subtle);
+}
+
+.modal-content {
+    background: var(--cal-bg-elevated);
+    color: var(--cal-text-primary);
+    box-shadow: var(--cal-shadow-md);
+    border: 2px solid var(--cal-border-strong);
+    border-radius: var(--cal-radius);
+}
+
+.cal-shortcuts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1rem;
+    margin: 0;
+}
+
+.cal-shortcuts dd {
+    margin: 0;
+    color: var(--cal-text-secondary);
+}
+
+.cal-shortcuts kbd {
+    background: var(--cal-bg-soft);
+    color: var(--cal-text-primary);
+    border: 1px solid var(--cal-border-strong);
+}
+
+/* ------------------------------------------------------------------ Toasts (bottom-left, §5.1) */
+.cal-toast-stack {
+    position: fixed;
+    left: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--cal-bottom-bar-h, 0px));
+    z-index: 1090;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    /* Leave room for the Amy bubble on the right so the two never collide. */
+    max-width: min(380px, calc(100vw - 32px - var(--cal-amy-size) - var(--cal-amy-offset) - 16px));
+    pointer-events: none;
+}
+
+.cal-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--cal-bg-elevated);
+    color: var(--cal-text-primary);
+    border: 2px solid var(--cal-border-strong);
+    border-radius: var(--cal-radius-sm);
+    box-shadow: var(--cal-shadow-md);
+    transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.cal-toast--danger {
+    border-left: 4px solid var(--cal-danger);
+}
+
+.cal-toast--success {
+    border-left: 4px solid var(--cal-ok);
+}
+
+.cal-toast__msg {
+    flex: 1 1 auto;
+}
+
+.cal-toast__undo {
+    font-weight: 700;
+    color: var(--cal-text-primary);
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+.cal-toast.is-leaving {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+/* ------------------------------------------------------------------ Ask Amy bubble (§12) */
+.cal-amy-bubble {
+    position: fixed;
+    right: var(--cal-amy-offset);
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--cal-bottom-bar-h, 0px));
+    width: var(--cal-amy-size);
+    height: var(--cal-amy-size);
+    border-radius: 50%;
+    z-index: 1040;
+    background: var(--cal-accent);
+    color: var(--cal-on-accent);
+    border: 2px solid var(--cal-border-strong);
+    box-shadow: var(--cal-shadow-md);
+}
+
+.cal-amy-bubble[data-attention="1"]::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cal-danger);
+}
+
+/* Bubble hides whenever any drawer, sheet or modal is open (§2.2, locked 4c). */
+body[data-cal-overlay="open"] .cal-amy-bubble,
+body[data-cal-overlay="open"] .amy-bubble {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------ Calendar grid grammar (§4) */
+.cal-ev {
+    --ev: var(--cal-ev-1);
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: 0.2rem 0.4rem 0.2rem 0.45rem;
+    color: var(--cal-text-primary);
+    background-color: color-mix(in srgb, var(--ev) var(--cal-ev-fill-pct), var(--cal-bg-surface));
+    border-left: var(--cal-ev-rail-w) solid var(--ev);
+    border-radius: var(--cal-ev-radius);
+    font-size: 0.82rem;
+    line-height: 1.25;
+    text-transform: none;
+    text-decoration: none;
+    box-shadow: none;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.cal-ev[data-ev="1"] { --ev: var(--cal-ev-1); }
+.cal-ev[data-ev="2"] { --ev: var(--cal-ev-2); }
+.cal-ev[data-ev="3"] { --ev: var(--cal-ev-3); }
+.cal-ev[data-ev="4"] { --ev: var(--cal-ev-4); }
+.cal-ev[data-ev="5"] { --ev: var(--cal-ev-5); }
+.cal-ev[data-ev="6"] { --ev: var(--cal-ev-6); }
+
+.cal-ev__title {
+    display: block;
+    font-weight: 600;
+    color: var(--cal-text-primary);
+    text-transform: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cal-ev__time {
+    display: block;
+    color: var(--cal-text-secondary);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tentative hold: 1.5px dashed border on all sides + 45° hatch + "Hold · " prefix + TTL chip. Nothing else. */
+.cal-ev[data-status="tentative"] {
+    border: 1.5px dashed var(--ev);
+    background-image: repeating-linear-gradient(45deg, var(--cal-hold-hatch) 0 2px, transparent 2px 7px);
+    padding-right: 3.75rem;
+}
+
+.cal-ev[data-status="tentative"] .cal-ev__title::before {
+    content: "Hold · ";
+}
+
+.cal-ev__ttl {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.25rem;
+    padding: 0 0.3rem;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--cal-text-secondary);
+    background: var(--cal-bg-surface);
+    border: 1px solid var(--cal-border-subtle);
+    border-radius: var(--cal-radius-sm);
+}
+
+.cal-ev__ttl--soon {
+    color: var(--cal-danger);
+}
+
+.cal-ev__ttl--urgent {
+    color: var(--cal-danger);
+    font-weight: 700;
+}
+
+/* Short blocks (<30 min): one line, the chip collapses to its icon. */
+.cal-ev--short {
+    white-space: nowrap;
+}
+
+.cal-ev--short .cal-ev__time {
+    display: none;
+}
+
+.cal-ev--short .cal-ev__ttl-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.cal-ev--short[data-status="tentative"] {
+    padding-right: 1.6rem;
+}
+
+/* Conflict: outline AND a ⚠ glyph — never colour alone. */
+.cal-ev[data-conflict="1"] {
+    outline: 2px solid var(--cal-danger);
+    outline-offset: -1px;
+}
+
+.cal-ev__conflict {
+    color: var(--cal-danger);
+    margin-right: 0.2rem;
+}
+
+/* Expired / lapsed hold awaiting GC. */
+.cal-ev[data-expired="1"] {
+    opacity: 0.45;
+}
+
+.cal-ev[data-expired="1"] .cal-ev__title {
+    text-decoration: line-through;
+}
+
+/* External .ics busy: ghost background layer, full column width, never takes a lane. */
+.cal-busy {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    padding: 0.15rem 0.4rem;
+    background: var(--cal-ghost-bg);
+    color: var(--cal-ghost-fg);
+    font-size: 0.75rem;
+    pointer-events: none;
+    border: 0;
+    border-radius: 0;
+}
+
+.cal-busy--static {
+    position: static;
+}
+
+/* Month view chips: single line; holds keep dashed + prefix but drop the hatch. */
+.cal-month .cal-ev {
+    white-space: nowrap;
+    font-size: 0.75rem;
+}
+
+.cal-month .cal-ev[data-status="tentative"] {
+    background-image: none;
+    padding-right: 0.4rem;
+}
+
+.cal-month .cal-ev__ttl,
+.cal-month .cal-ev__time {
+    display: none;
+}
+
+/* Grid chrome */
+.cal-grid {
+    background: var(--cal-bg-surface);
+    border: 1px solid var(--cal-border-subtle);
+    border-radius: var(--cal-radius);
+}
+
+.cal-grid__line {
+    border-top: 1px solid var(--cal-grid-line);
+}
+
+.cal-grid__hour {
+    border-top: 1px solid var(--cal-grid-hour);
+}
+
+.cal-grid__dayhead {
+    color: var(--cal-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.cal-today-pill {
+    display: inline-block;
+    min-width: 1.8em;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: var(--cal-today-bg);
+    color: var(--cal-today-fg);
+    font-weight: 700;
+    text-align: center;
+}
+
+.cal-now-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    border-top: 1px solid var(--cal-now);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.cal-now-line::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cal-now);
+}
+
+.cal-now-tick {
+    position: absolute;
+    left: 0;
+    width: 8px;
+    border-top: 1px solid var(--cal-now);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ Filter rail (§3) */
+.cal-layout {
+    display: grid;
+    grid-template-columns: var(--cal-rail-w) minmax(0, 1fr);
+    gap: var(--cal-gap);
+}
+
+.cal-rail {
+    display: none;
+    background: var(--cal-bg-surface);
+    border: 1px solid var(--cal-border-subtle);
+    border-radius: var(--cal-radius);
+}
+
+/* ------------------------------------------------------------------ Provenance & proposals (§6) */
+.cal-prov {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--cal-text-secondary);
+    border: 1px solid var(--cal-border-strong);
+    border-radius: 999px;
+    background: transparent;
+    text-decoration: none;
+    text-transform: none;
+}
+
+/* Provenance never renders on the grid (locked 4a). */
+.cal-ev .cal-prov {
+    display: none !important;
+}
+
+.cal-proposal {
+    background: var(--cal-bg-surface);
+    color: var(--cal-text-primary);
+    border: 1px solid var(--cal-border-subtle);
+    border-radius: var(--cal-radius);
+    box-shadow: var(--cal-shadow-sm);
+    padding: 1rem 1.15rem;
+    margin-bottom: 0.85rem;
+    text-transform: none;
+}
+
+.cal-proposal:focus-within,
+.cal-proposal.is-focused {
+    box-shadow: var(--cal-focus-ring);
+}
+
+.cal-proposal[data-urgent="1"] {
+    border-left: 4px solid var(--cal-danger);
+}
+
+.cal-proposal__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--cal-text-secondary);
+    font-size: 0.9rem;
+}
+
+.cal-proposal__ttl {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cal-proposal__ttl--soon {
+    color: var(--cal-danger);
+}
+
+.cal-proposal__slot {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.35rem 0;
+    text-transform: none;
+}
+
+.cal-proposal__why {
+    color: var(--cal-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.cal-proposal__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.cal-conflict-ok { color: var(--cal-ok); }
+.cal-conflict-bad { color: var(--cal-danger); }
+
+.cal-proposal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* ------------------------------------------------------------------ Settings: skin cards */
+.cal-skin-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+}
+
+.cal-skin-card {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    padding: 0.85rem;
+    background: var(--cal-bg-surface);
+    color: var(--cal-text-primary);
+    border: 2px solid var(--cal-border-subtle);
+    border-radius: var(--cal-radius);
+}
+
+.cal-skin-card:has(input:checked) {
+    border-color: var(--cal-border-strong);
+    box-shadow: var(--cal-focus-ring);
+}
+
+.cal-skin-card input[type="radio"] {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+}
+
+.cal-skin-card__name {
+    font-weight: 700;
+    display: block;
+    padding-right: 1.5rem;
+}
+
+.cal-skin-card__desc {
+    display: block;
+    color: var(--cal-text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+}
+
+/* The preview box re-declares --cal-* tokens inline from the target skin file, so the
+   blocks below render with that skin's real palette regardless of the active skin. */
+.cal-skin-preview {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.6rem;
+    background: var(--cal-bg-app);
+    border: 1px solid var(--cal-border-subtle);
+    border-radius: var(--cal-radius-sm);
+    color: var(--cal-text-primary);
+}
+
+.cal-skin-preview .cal-ev,
+.cal-skin-preview .cal-busy {
+    cursor: default;
+    font-size: 0.75rem;
+}
+
+.cal-skin-swatches {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.cal-skin-swatch {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 1px solid var(--cal-border-subtle);
+    background: var(--sw);
+}
+
+.cal-accent-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cal-accent-row .form-control-color {
+    width: 3rem;
+    height: 2.4rem;
+    padding: 0.2rem;
+}
+
+.cal-book-preview {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 700;
+    /* /book.php always draws white text on the accent (validated >= 4.5:1), whatever the admin skin. */
+    background: var(--book-accent);
+    color: var(--book-on-accent);
+}
+
+/* ------------------------------------------------------------------ Brutalist guardrail (§10.5.3)
+   Never uppercase grid text, event titles, drawer fields or proposal cards in any skin. */
+.cal-ev,
+.cal-ev *,
+.cal-busy,
+#cal-drawer .offcanvas-body *,
+.cal-proposal,
+.cal-proposal * {
+    text-transform: none !important;
+}
+
+/* ------------------------------------------------------------------ Breakpoints */
+@media (min-width: 768px) {
+    html[data-skin-comp] {
+        --cal-amy-offset: 24px;
+        --cal-rail-w: 44px;
+    }
+
+    .cal-main {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .cal-amy-bubble {
+        right: 24px;
+        bottom: 24px;
+    }
+
+    .cal-rail {
+        display: block;
+        overflow: hidden;
+    }
+
+    /* 768+: right-side drawer, 420px. */
+    #cal-drawer.offcanvas-end {
+        top: 0;
+        right: 0;
+        left: auto;
+        bottom: 0;
+        width: var(--cal-drawer-w);
+        height: auto;
+        border-top: 0;
+        border-left: 2px solid var(--cal-border-strong);
+        transform: translateX(100%);
+    }
+
+    #cal-drawer.offcanvas-end.showing,
+    #cal-drawer.offcanvas-end.show:not(.hiding) {
+        transform: none;
+    }
+
+    .cal-skin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-header__title {
+        font-size: 2rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .cal-main {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    /* The rail is a 44px strip that expands as an overlay (not reflowing the grid). */
+    .cal-rail.is-expanded {
+        position: absolute;
+        width: 220px;
+        z-index: 20;
+        box-shadow: var(--cal-shadow-md);
+    }
+}
+
+@media (min-width: 1200px) {
+    html[data-skin-comp] {
+        --cal-rail-w: 220px;
+    }
+
+    body[data-cal-rail="collapsed"] {
+        --cal-rail-w: 44px;
+    }
+
+    .cal-rail.is-expanded {
+        position: static;
+        box-shadow: none;
+    }
+
+    .cal-skin-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* ------------------------------------------------------------------ Motion (§10.5.7) */
+@media (prefers-reduced-motion: reduce) {
+    #cal-drawer,
+    .offcanvas,
+    .modal.fade .modal-dialog,
+    .cal-toast,
+    .cal-amy-bubble {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,94 @@
+/* Sanctum Calendar — Ledger & Ink (Invoicing/Tasks/CRM parity). VISUAL-SPEC §10.
+   Cream paper, editorial serif, square corners, muted inks. Black accent: never used for event colour.
+   Font (Crimson Pro) is loaded by layout.php only while this skin is active. */
+
+html[data-skin-comp="ledger"] {
+    /* 10.1 base tokens */
+    --cal-bg-app: #faf6ef;
+    --cal-bg-surface: #fffdf8;
+    --cal-bg-soft: #f5f0e6;
+    --cal-bg-elevated: #fffdf8;
+    --cal-bg-input: #ffffff;
+    --cal-border-subtle: rgba(26, 24, 20, 0.14);
+    --cal-border-strong: rgba(26, 24, 20, 0.28);
+    --cal-text-primary: #1a1814;
+    --cal-text-secondary: #3d3830;
+    --cal-text-muted: #6b6458;
+    --cal-accent: #1a1814;
+    --cal-accent-soft: #efe9dc;
+    --cal-accent-hover: #000000;
+    --cal-accent-rgb: 26, 24, 20;
+    --cal-on-accent: #fffdf8;
+    --cal-shadow-sm: 0 1px 2px rgba(26, 24, 20, 0.08), 0 5px 14px rgba(26, 24, 20, 0.05);
+    --cal-shadow-md: 0 2px 4px rgba(26, 24, 20, 0.1), 0 8px 20px rgba(26, 24, 20, 0.06);
+    --cal-radius: 0;
+    --cal-radius-sm: 0;
+
+    /* 10.2 calendar-only tokens */
+    --cal-today-bg: #1a1814;
+    --cal-today-fg: #fffdf8;
+    --cal-now: #9b1c1c;
+    --cal-grid-line: rgba(26, 24, 20, 0.08);
+    --cal-grid-hour: rgba(26, 24, 20, 0.18);
+    --cal-ev-fill-pct: 12%;
+    --cal-ev-rail-w: 3px;
+    --cal-ev-radius: 0;
+    --cal-hold-hatch: rgba(26, 24, 20, 0.12);
+    --cal-ghost-bg: rgba(26, 24, 20, 0.05);
+    --cal-ghost-fg: #6b6458;
+    --cal-ok: #2f5d3a;
+    --cal-danger: #9b1c1c;
+    --cal-focus-ring: 0 0 0 2px #1a1814;
+
+    /* 10.3 event palette — muted inks */
+    --cal-ev-1: #2b4c7e;
+    --cal-ev-2: #7a2840;
+    --cal-ev-3: #4a6b3a;
+    --cal-ev-4: #8a6200;
+    --cal-ev-5: #6b3a5e;
+    --cal-ev-6: #4a5866;
+}
+
+html[data-skin-comp="ledger"] body {
+    font-family: "Crimson Pro", Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+}
+
+html[data-skin-comp="ledger"] .page-header__title,
+html[data-skin-comp="ledger"] .cal-brand,
+html[data-skin-comp="ledger"] .cal-login__brand {
+    font-family: "Crimson Pro", Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+html[data-skin-comp="ledger"] .page-header__title {
+    font-size: clamp(1.85rem, 4vw, 2.5rem);
+}
+
+html[data-skin-comp="ledger"] .page-header__subtitle {
+    font-style: italic;
+    color: var(--cal-text-secondary);
+}
+
+/* Ruled-ledger feel: hairline double rule under the nav, square everything. */
+html[data-skin-comp="ledger"] .cal-navbar {
+    border-bottom: 3px double var(--cal-border-strong);
+}
+
+html[data-skin-comp="ledger"] .btn,
+html[data-skin-comp="ledger"] .badge,
+html[data-skin-comp="ledger"] .form-control,
+html[data-skin-comp="ledger"] .form-select,
+html[data-skin-comp="ledger"] .nav-tabs .nav-link {
+    border-radius: 0;
+}
+
+html[data-skin-comp="ledger"] .cal-nav-badge {
+    border-radius: 999px;
+}
+
+html[data-skin-comp="ledger"] .cal-section-title {
+    border-bottom: 1px solid var(--cal-border-subtle);
+    padding-bottom: 0.35rem;
+}

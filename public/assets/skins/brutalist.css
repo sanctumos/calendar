@@ -1,0 +1,153 @@
+/* Sanctum Calendar — Brutalist Signal (Invoicing/Tasks/CRM parity). VISUAL-SPEC §10.
+   Concrete gray, zero radius, no shadows (border elevation instead), signal colours.
+   Display type is scoped to .page-header__title ONLY. Grid, event titles, drawer fields and
+   proposal cards stay body size and are never uppercase (§10.5.3). Condensed caps: day headers only.
+   Fonts (Barlow Condensed, IBM Plex Mono, Teko) are loaded by layout.php only while this skin is active. */
+
+html[data-skin-comp="brutalist"] {
+    /* 10.1 base tokens */
+    --cal-bg-app: #d8d8d6;
+    --cal-bg-surface: #ececea;
+    --cal-bg-soft: #cfcfcf;
+    --cal-bg-elevated: #f2f2f0;
+    --cal-bg-input: #ffffff;
+    --cal-border-subtle: #000000;
+    --cal-border-strong: #000000;
+    --cal-text-primary: #000000;
+    --cal-text-secondary: #111111;
+    --cal-text-muted: #333333;
+    --cal-accent: #000000;
+    --cal-accent-soft: #c8c8c6;
+    --cal-accent-hover: #000000;
+    --cal-accent-rgb: 0, 0, 0;
+    --cal-on-accent: #ffffff;
+    --cal-shadow-sm: none;
+    --cal-shadow-md: none;
+    --cal-radius: 0;
+    --cal-radius-sm: 0;
+
+    /* 10.2 calendar-only tokens */
+    --cal-today-bg: #000000;
+    --cal-today-fg: #ffffff;
+    --cal-now: #ff2a00;
+    --cal-grid-line: rgba(0, 0, 0, 0.18);
+    --cal-grid-hour: #000000;
+    --cal-ev-fill-pct: 18%;
+    --cal-ev-rail-w: 4px;
+    --cal-ev-radius: 0;
+    --cal-hold-hatch: rgba(0, 0, 0, 0.22);
+    --cal-ghost-bg: rgba(0, 0, 0, 0.08);
+    --cal-ghost-fg: #333333;
+    --cal-ok: #006b2e;
+    --cal-danger: #b00000;
+    --cal-focus-ring: 0 0 0 3px #000000;
+
+    /* 10.3 event palette — signal set */
+    --cal-ev-1: #0033cc;
+    --cal-ev-2: #d40000;
+    --cal-ev-3: #007a33;
+    --cal-ev-4: #b34700;
+    --cal-ev-5: #7a00cc;
+    --cal-ev-6: #006b75;
+}
+
+html[data-skin-comp="brutalist"] body {
+    font-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.015em;
+}
+
+/* Focus ring sits 2px off the element (§10.2). */
+html[data-skin-comp="brutalist"] :focus-visible {
+    box-shadow: none !important;
+    outline: 3px solid var(--cal-border-strong) !important;
+    outline-offset: 2px;
+}
+
+/* Display type: page header title only. */
+html[data-skin-comp="brutalist"] .page-header__title {
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", "Teko", "Barlow Condensed", sans-serif;
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.9;
+}
+
+html[data-skin-comp="brutalist"] .page-header__subtitle,
+html[data-skin-comp="brutalist"] .cal-user-menu__meta {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0;
+}
+
+html[data-skin-comp="brutalist"] .cal-brand {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+/* Condensed caps allowed on day headers only. */
+html[data-skin-comp="brutalist"] .cal-grid__dayhead {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Guardrail §10.5.3: body-size, never uppercase on the grid, drawer and proposal cards. */
+html[data-skin-comp="brutalist"] .cal-ev,
+html[data-skin-comp="brutalist"] .cal-ev__title,
+html[data-skin-comp="brutalist"] .cal-busy,
+html[data-skin-comp="brutalist"] #cal-drawer .offcanvas-body,
+html[data-skin-comp="brutalist"] .cal-proposal,
+html[data-skin-comp="brutalist"] .cal-proposal__slot {
+    text-transform: none !important;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+}
+
+html[data-skin-comp="brutalist"] .cal-ev { font-size: 0.85rem; }
+html[data-skin-comp="brutalist"] .cal-proposal__slot { font-size: 1.15rem; }
+
+/* Guardrail §10.5.5: no shadows, so every layer separation carries a 2px strong border. */
+html[data-skin-comp="brutalist"] .cal-card,
+html[data-skin-comp="brutalist"] .card,
+html[data-skin-comp="brutalist"] .cal-proposal,
+html[data-skin-comp="brutalist"] .cal-skin-card,
+html[data-skin-comp="brutalist"] .cal-toast,
+html[data-skin-comp="brutalist"] .cal-grid,
+html[data-skin-comp="brutalist"] .cal-rail,
+html[data-skin-comp="brutalist"] .modal-content,
+html[data-skin-comp="brutalist"] .dropdown-menu,
+html[data-skin-comp="brutalist"] .cal-amy-bubble {
+    border: 2px solid var(--cal-border-strong);
+    box-shadow: none;
+    background-color: var(--cal-bg-elevated);
+}
+
+html[data-skin-comp="brutalist"] .cal-amy-bubble {
+    background-color: var(--cal-accent);
+}
+
+html[data-skin-comp="brutalist"] .cal-navbar {
+    border-bottom: 2px solid var(--cal-border-strong);
+}
+
+html[data-skin-comp="brutalist"] .btn,
+html[data-skin-comp="brutalist"] .form-control,
+html[data-skin-comp="brutalist"] .form-select,
+html[data-skin-comp="brutalist"] .nav-tabs .nav-link {
+    border-radius: 0;
+}
+
+html[data-skin-comp="brutalist"] .btn {
+    border-width: 2px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+html[data-skin-comp="brutalist"] .form-control,
+html[data-skin-comp="brutalist"] .form-select {
+    border: 2px solid var(--cal-border-strong);
+}
+
+html[data-skin-comp="brutalist"] .cal-ev__ttl,
+html[data-skin-comp="brutalist"] .cal-proposal__ttl {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+}

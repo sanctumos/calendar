@@ -1,0 +1,99 @@
+/* Sanctum Calendar — Obsidian Focus (Invoicing/Tasks/CRM parity). VISUAL-SPEC §10.
+   OLED dark (data-bs-theme="dark"), warm cream type, gold accent.
+   Gold (--cal-accent) is identity, never alarm: urgency always uses the red --cal-danger (§10.5.6).
+   Fonts (Crimson Pro + Source Sans 3) are loaded by layout.php only while this skin is active. */
+
+html[data-skin-comp="obsidian"] {
+    /* 10.1 base tokens */
+    --cal-bg-app: #0a0b0f;
+    --cal-bg-surface: #14161c;
+    --cal-bg-soft: #101218;
+    --cal-bg-elevated: #1a1d24;
+    --cal-bg-input: #0d1117;
+    --cal-border-subtle: rgba(242, 235, 227, 0.10);
+    --cal-border-strong: rgba(242, 235, 227, 0.20);
+    --cal-text-primary: #f2ebe3;
+    --cal-text-secondary: #cfc5b8;
+    --cal-text-muted: #8f877c;
+    --cal-accent: #e8a838;
+    --cal-accent-soft: rgba(232, 168, 56, 0.12);
+    --cal-accent-hover: #f0b84a;
+    --cal-accent-rgb: 232, 168, 56;
+    --cal-on-accent: #0a0b0f;
+    --cal-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.55), 0 7px 18px rgba(0, 0, 0, 0.28);
+    --cal-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
+    --cal-radius: 10px;
+    --cal-radius-sm: 8px;
+
+    /* 10.2 calendar-only tokens */
+    --cal-today-bg: #e8a838;
+    --cal-today-fg: #0a0b0f;
+    --cal-now: #e8a838;
+    --cal-grid-line: rgba(242, 235, 227, 0.06);
+    --cal-grid-hour: rgba(242, 235, 227, 0.12);
+    --cal-ev-fill-pct: 24%;
+    --cal-ev-rail-w: 3px;
+    --cal-ev-radius: 6px;
+    --cal-hold-hatch: rgba(242, 235, 227, 0.14);
+    --cal-ghost-bg: rgba(242, 235, 227, 0.05);
+    --cal-ghost-fg: #8f877c;
+    --cal-ok: #6fcf8e;
+    --cal-danger: #ff6b6b;
+    --cal-focus-ring: 0 0 0 3px rgba(232, 168, 56, 0.35);
+
+    /* 10.3 event palette — dark-tuned pastels */
+    --cal-ev-1: #8fb3e8;
+    --cal-ev-2: #e8949a;
+    --cal-ev-3: #8fcfa6;
+    --cal-ev-4: #e0be7a;
+    --cal-ev-5: #b9a2e3;
+    --cal-ev-6: #86c9c4;
+}
+
+html[data-skin-comp="obsidian"] body {
+    font-family: "Source Sans 3", system-ui, sans-serif;
+}
+
+html[data-skin-comp="obsidian"] .page-header__title,
+html[data-skin-comp="obsidian"] .cal-brand,
+html[data-skin-comp="obsidian"] .cal-login__brand {
+    font-family: "Crimson Pro", Georgia, serif;
+    font-weight: 700;
+    color: var(--cal-text-primary);
+}
+
+html[data-skin-comp="obsidian"] .page-header__title {
+    font-size: clamp(1.65rem, 3.5vw, 2.1rem);
+}
+
+html[data-skin-comp="obsidian"] .cal-navbar {
+    background: var(--cal-bg-soft);
+}
+
+html[data-skin-comp="obsidian"] .cal-navbar .nav-link.active {
+    border-bottom-color: var(--cal-accent);
+}
+
+/* Gold glow is identity only (hover/selection), never state. */
+html[data-skin-comp="obsidian"] .cal-skin-card:has(input:checked) {
+    border-color: var(--cal-accent);
+}
+
+/* Urgency/alarm surfaces explicitly use red, never gold. */
+html[data-skin-comp="obsidian"] .cal-nav-badge--urgent,
+html[data-skin-comp="obsidian"] .cal-navbar-toggler[data-pending-dot="1"]::after,
+html[data-skin-comp="obsidian"] .cal-amy-bubble[data-attention="1"]::after {
+    background: var(--cal-danger);
+    color: var(--cal-bg-app);
+}
+
+html[data-skin-comp="obsidian"] .cal-ev__ttl--soon,
+html[data-skin-comp="obsidian"] .cal-ev__ttl--urgent,
+html[data-skin-comp="obsidian"] .cal-proposal__ttl--soon,
+html[data-skin-comp="obsidian"] .cal-conflict-bad {
+    color: var(--cal-danger);
+}
+
+html[data-skin-comp="obsidian"] .cal-proposal[data-urgent="1"] {
+    border-left-color: var(--cal-danger);
+}
