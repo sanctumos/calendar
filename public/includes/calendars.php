@@ -7,7 +7,8 @@ require_once __DIR__ . '/auth.php';
 /** Domain-rule failure (not-found / conflict). `$status` is the HTTP status an API layer should use. */
 class CalDomainException extends RuntimeException
 {
-    public function __construct(public string $errorCode, string $message, public int $status = 409)
+    /** @param array<string,mixed> $details structured extras (e.g. policy violations) surfaced in the API error */
+    public function __construct(public string $errorCode, string $message, public int $status = 409, public array $details = [])
     {
         parent::__construct($message);
     }
@@ -310,14 +311,17 @@ function calDeleteCalendar(int $id, ?PDO $db = null): array
 }
 
 /**
- * Authorization hook for calendar access. $level is 'read' or 'write'.
- * Today: the owner, or a human admin. P3-2 layers the 5-level agent_policies check here
- * (agents acting on someone else's calendar) without touching the endpoints.
+ * Authorization hook for calendar access. $level is 'freebusy', 'read' or 'write'.
+ * The owner, or a human admin; agents acting on someone else's calendar go through agent_policies (P3-2).
  */
 function calCanAccessCalendar(array $user, array $calendar, string $level = 'read'): bool
 {
     if ((int)$calendar['owner_user_id'] === (int)$user['id']) {
         return true;
+    }
+    if (($user['account_type'] ?? '') === 'agent') {
+        require_once __DIR__ . '/agent_policies.php';
+        return calAgentHasAccess($user, $calendar, $level);
     }
     return ($user['role'] ?? '') === 'admin' && ($user['account_type'] ?? '') === 'human';
 }
@@ -342,7 +346,7 @@ function calApiHandleException(Throwable $e): void
         return;
     }
     if ($e instanceof CalDomainException) {
-        calApiError($e->errorCode, $e->getMessage(), $e->status);
+        calApiError($e->errorCode, $e->getMessage(), $e->status, $e->details, $e->details);
         return;
     }
     if ($e instanceof InvalidArgumentException) {

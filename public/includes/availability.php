@@ -363,6 +363,14 @@ function calAvailabilityTargetUserId(array $actor, mixed $requested, string $lev
         return (int)$actor['id'];
     }
     $target = (int)$requested;
+    if ($target > 0 && ($actor['account_type'] ?? '') === 'agent') {
+        require_once __DIR__ . '/agent_policies.php';
+        if ($level === 'write') {
+            throw new CalDomainException('policy.insufficient_permission', 'Agents may not change availability schedules.', 403);
+        }
+        calAssertAgentCan($actor, $target, $level === 'freebusy' ? 'freebusy' : 'read_events');
+        return $target;
+    }
     if ($target <= 0 || !calCanAccessCalendar($actor, ['owner_user_id' => $target], $level)) {
         throw new CalDomainException('auth.forbidden', 'You may not access that user\'s availability.', 403);
     }
