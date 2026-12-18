@@ -11,9 +11,9 @@ class CalDetailedException extends CalDomainException
      * @param array<string,mixed> $details
      * @param array<string,string> $headers
      */
-    public function __construct(string $errorCode, string $message, int $status = 409, public array $details = [], public array $headers = [])
+    public function __construct(string $errorCode, string $message, int $status = 409, array $details = [], public array $headers = [])
     {
-        parent::__construct($errorCode, $message, $status);
+        parent::__construct($errorCode, $message, $status, $details);
     }
 }
 
