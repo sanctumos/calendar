@@ -1,0 +1,554 @@
+/*
+ * Sanctum Calendar — ops pages (Proposals inbox, Agents & Policies, Booking Types, Feeds & Sync).
+ * Contract: docs/VISUAL-SPEC.md §6–8, §10, §11. Loaded on top of calendar-base.css + the active skin.
+ * Consumes ONLY --cal-* tokens: no hard-coded colours (enforced by tests/php/Integration/OpsPagesTest.php).
+ * Mobile-first breakpoints: <768 (base) · 768–991 · ≥992.
+ */
+
+/* ------------------------------------------------------------------ shared bits */
+.cal-ops-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.cal-ops-empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--cal-text-secondary);
+    background: var(--cal-bg-surface);
+    border: 1px dashed var(--cal-border-strong);
+    border-radius: var(--cal-radius);
+}
+
+.cal-ops-empty__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--cal-text-primary);
+    margin-bottom: 0.35rem;
+}
+
+.cal-ops-error {
+    color: var(--cal-danger);
+    font-size: 0.85rem;
+}
+
+.cal-ops-note {
+    color: var(--cal-text-muted);
+    font-size: 0.85rem;
+}
+
+.cal-ops-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+.cal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.6;
+    border-radius: 999px;
+    border: 1px solid var(--cal-border-strong);
+    color: var(--cal-text-secondary);
+    background: var(--cal-bg-surface);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.cal-pill--ok {
+    color: var(--cal-ok);
+    border-color: var(--cal-ok);
+}
+
+.cal-pill--danger {
+    color: var(--cal-danger);
+    border-color: var(--cal-danger);
+}
+
+.cal-pill--muted {
+    color: var(--cal-text-muted);
+    border-color: var(--cal-border-subtle);
+}
+
+.cal-pill--accent {
+    color: var(--cal-text-primary);
+    background: var(--cal-accent-soft);
+    border-color: var(--cal-border-strong);
+}
+
+/* Status filter pills (Proposals). Selected state never relies on colour alone: weight + border. */
+.cal-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.cal-filter-pill {
+    padding: 0.25rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--cal-text-secondary);
+    background: var(--cal-bg-surface);
+    border: 1px solid var(--cal-border-subtle);
+    border-radius: 999px;
+}
+
+.cal-filter-pill:hover {
+    color: var(--cal-text-primary);
+    border-color: var(--cal-border-strong);
+}
+
+.cal-filter-pill[aria-pressed="true"] {
+    color: var(--cal-text-primary);
+    font-weight: 700;
+    background: var(--cal-accent-soft);
+    border: 2px solid var(--cal-border-strong);
+}
+
+/* ------------------------------------------------------------------ Proposals (§6) */
+.cal-proposals {
+    max-width: 760px;
+}
+
+.cal-proposal__agent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.cal-proposal__avatar {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cal-text-primary);
+    background: var(--cal-accent-soft);
+    border: 1px solid var(--cal-border-strong);
+}
+
+.cal-proposal__ttl--urgent {
+    color: var(--cal-danger);
+    font-weight: 700;
+}
+
+.cal-proposal__slot-meta {
+    color: var(--cal-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.cal-proposal__why {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cal-proposal__conflict-banner {
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--cal-text-primary);
+    background: var(--cal-bg-soft);
+    border: 1px solid var(--cal-danger);
+    border-left: 4px solid var(--cal-danger);
+    border-radius: var(--cal-radius-sm);
+}
+
+.cal-proposal__reject {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.cal-proposal__reject .form-control {
+    flex: 1 1 14rem;
+}
+
+.cal-proposal__decided {
+    color: var(--cal-text-muted);
+    font-size: 0.85rem;
+}
+
+.cal-proposal.is-leaving {
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.cal-prov-muted {
+    color: var(--cal-text-muted);
+    font-size: 0.8rem;
+}
+
+/* ------------------------------------------------------------------ Agents & policies (§7) */
+.cal-agent {
+    margin-bottom: 1rem;
+}
+
+.cal-agent__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.cal-agent__name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.cal-policy {
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--cal-border-subtle);
+}
+
+.cal-policy__scope {
+    font-size: 0.85rem;
+    color: var(--cal-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+/* Base (<768): the 5 levels render as a vertical radio list (§7). */
+.cal-level {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.cal-level > .btn {
+    text-align: left;
+    border-radius: 0;
+}
+
+.cal-level > .btn:first-of-type {
+    border-top-left-radius: var(--cal-radius-sm);
+    border-top-right-radius: var(--cal-radius-sm);
+}
+
+.cal-level > .btn:last-of-type {
+    border-bottom-left-radius: var(--cal-radius-sm);
+    border-bottom-right-radius: var(--cal-radius-sm);
+}
+
+.cal-level .btn-check:checked + .btn {
+    color: var(--cal-text-primary);
+    font-weight: 700;
+    background: var(--cal-accent-soft);
+    border-color: var(--cal-border-strong);
+    box-shadow: inset 0 -3px 0 var(--cal-border-strong);
+}
+
+.cal-level .btn-check:focus-visible + .btn {
+    box-shadow: var(--cal-focus-ring);
+}
+
+.cal-level__sentence {
+    margin: 0.5rem 0 0.25rem;
+    color: var(--cal-text-secondary);
+    font-size: 0.9rem;
+}
+
+.cal-guardrails {
+    margin-top: 0.5rem;
+}
+
+.cal-guardrails > summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--cal-text-secondary);
+    font-size: 0.9rem;
+}
+
+.cal-guardrails__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+}
+
+.cal-policy__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+}
+
+.cal-keys {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.cal-keys li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+}
+
+.cal-secret {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.cal-secret .form-control {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+}
+
+/* ------------------------------------------------------------------ Booking types (§8) */
+.cal-bt-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.cal-bt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+}
+
+.cal-bt[data-active="0"] {
+    opacity: 0.7;
+}
+
+.cal-bt__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.cal-bt__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.cal-bt__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.cal-bt__slug {
+    color: var(--cal-text-muted);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.cal-bt__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.cal-bt__fallback {
+    width: 100%;
+}
+
+.cal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.cal-chip {
+    padding: 0.2rem 0.75rem;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--cal-text-secondary);
+    background: var(--cal-bg-surface);
+    border: 1px solid var(--cal-border-subtle);
+    border-radius: 999px;
+}
+
+.cal-chip[aria-pressed="true"] {
+    color: var(--cal-text-primary);
+    font-weight: 700;
+    background: var(--cal-accent-soft);
+    border: 2px solid var(--cal-border-strong);
+}
+
+.cal-drawer-form {
+    display: grid;
+    gap: 0.85rem;
+    padding-bottom: 0.5rem;
+}
+
+.cal-drawer-form .row {
+    --bs-gutter-y: 0.85rem;
+}
+
+/* ------------------------------------------------------------------ Feeds & Sync (§11) */
+.cal-feed-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cal-feed-row {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--cal-border-subtle);
+}
+
+.cal-feed-row:first-child {
+    border-top: 0;
+    padding-top: 0.25rem;
+}
+
+.cal-feed-row__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cal-feed-row__name {
+    font-weight: 700;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.cal-feed-row__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+.cal-swatches {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.cal-swatch {
+    position: relative;
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--sw);
+    border: 2px solid var(--cal-bg-surface);
+    box-shadow: 0 0 0 1px var(--cal-border-subtle);
+    cursor: pointer;
+}
+
+.cal-swatch input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+}
+
+.cal-swatch:has(input:checked) {
+    box-shadow: 0 0 0 2px var(--cal-border-strong);
+}
+
+.cal-swatch:has(input:checked)::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cal-bg-surface);
+}
+
+.cal-swatch:has(input:focus-visible) {
+    box-shadow: var(--cal-focus-ring);
+}
+
+.cal-swatch--1 { --sw: var(--cal-ev-1); }
+.cal-swatch--2 { --sw: var(--cal-ev-2); }
+.cal-swatch--3 { --sw: var(--cal-ev-3); }
+.cal-swatch--4 { --sw: var(--cal-ev-4); }
+.cal-swatch--5 { --sw: var(--cal-ev-5); }
+.cal-swatch--6 { --sw: var(--cal-ev-6); }
+
+.cal-copy-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.cal-copy-row .form-control {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------------ Breakpoints */
+@media (min-width: 768px) {
+    .cal-level {
+        flex-direction: row;
+    }
+
+    .cal-level > .btn {
+        flex: 1 1 0;
+        text-align: center;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .cal-level > .btn:first-of-type {
+        border-radius: var(--cal-radius-sm) 0 0 var(--cal-radius-sm);
+    }
+
+    .cal-level > .btn:last-of-type {
+        border-radius: 0 var(--cal-radius-sm) var(--cal-radius-sm) 0;
+    }
+
+    .cal-guardrails__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cal-bt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 992px) {
+    .cal-guardrails__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1200px) {
+    .cal-bt-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cal-proposal.is-leaving {
+        transition: none;
+    }
+}
