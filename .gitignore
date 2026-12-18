@@ -7,8 +7,11 @@
 /.phpunit.cache/
 /.phpunit.result.cache
 /.pytest_cache/
-/__pycache__/
+/.venv/
+__pycache__/
+**/__pycache__/
 *.pyc
+.coverage
 /coverage/
 /artifacts/
 .env
