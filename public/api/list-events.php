@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/api_auth.php';
 require_once __DIR__ . '/../includes/calendars.php';
 require_once __DIR__ . '/../includes/events.php';
+require_once __DIR__ . '/../includes/agent_policies.php';
 calSendSecurityHeaders(true);
 
 try {
@@ -18,7 +19,12 @@ try {
             $f['owner_user_id'] = $user['id'];
         }
     } elseif ((int)$f['owner_user_id'] !== (int)$user['id']) {
-        calRequireAdminUser($user);
+        if (calIsAgentActingFor($user, (int)$f['owner_user_id'])) {
+            calAssertAgentCan($user, (int)$f['owner_user_id'], 'read_events');
+            $f['calendar_ids'] = calAgentScopeCalendarIds($user, (int)$f['owner_user_id'], $f['calendar_ids'] ?? []);
+        } else {
+            calRequireAdminUser($user);
+        }
     }
     $events = calListEventsInRange($f);
     calApiSuccess(['events' => $events], ['count' => count($events)]);
