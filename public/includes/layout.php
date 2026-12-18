@@ -182,6 +182,7 @@ function calRenderHeader(string $pageTitle, string $activeNav, array $user, arra
     echo "<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n";
     echo '<meta name="csrf-token" content="' . calE(calCsrfToken()) . "\">\n";
     echo '<title>' . calE($title) . "</title>\n";
+    echo '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d4ed8%27/%3E%3Cpath d=%27M16 6l10 10-10 10L6 16z%27 fill=%27%23fff%27/%3E%3C/svg%3E">' . "\n";
     echo '<link rel="stylesheet" href="' . CAL_BOOTSTRAP_CSS . '" integrity="' . CAL_BOOTSTRAP_CSS_SRI . "\" crossorigin=\"anonymous\">\n";
     if ($fonts !== null) {
         echo "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n";

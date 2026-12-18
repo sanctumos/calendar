@@ -130,7 +130,7 @@ const shortcuts = new Map();
 
 /** Register a single-key shortcut (case-insensitive). Pages add T, N, D/W/M/A, J/K etc. */
 export function calRegisterShortcut(key, handler) {
-    shortcuts.set(key.toLowerCase(), handler);
+    shortcuts.set(key.length === 1 ? key.toLowerCase() : key, handler);
 }
 
 function isTyping(target) {
