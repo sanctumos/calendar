@@ -228,7 +228,7 @@ function calRenderNavbar(string $activeNav, array $user, string $skin, array $co
         $badge = '';
         if ($item['key'] === 'proposals') {
             $badge = ' <span class="badge rounded-pill cal-nav-badge' . ($urgent > 0 ? ' cal-nav-badge--urgent' : '') . '"'
-                . ' data-proposals-badge data-poll-url="/api/proposals/count"'
+                . ' data-proposals-badge data-poll-url="/api/proposals-count.php"'
                 . ($pending > 0 ? ' aria-label="' . $pending . ' pending"' : ' hidden') . '>'
                 . ($pending > 0 ? $pending : '') . '</span>';
         }

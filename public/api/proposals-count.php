@@ -11,7 +11,14 @@ try {
     $user = calRequireApiUser();
     calRequireHumanUser($user);
     $scope = calProposalScope($user, $_GET['owner_user_id'] ?? null);
-    calApiSuccess(['count' => calCountPendingProposals($scope['owner_user_id'])]);
+    $count = calCountPendingProposals($scope['owner_user_id']);
+    $urgent = 0;
+    foreach (calListProposals($scope['owner_user_id'], ['status' => 'pending']) as $p) {
+        if (!empty($p['urgent'])) {
+            $urgent++;
+        }
+    }
+    calApiSuccess(['count' => $count, 'pending' => $count, 'urgent' => $urgent]);
 } catch (Throwable $e) {
     calApiHandleException($e);
 }

@@ -187,7 +187,7 @@ async function pollProposals() {
             return;
         }
         const counts = data.data ?? data;
-        const pending = Number(counts.pending ?? 0);
+        const pending = Number(counts.pending ?? counts.count ?? 0);
         const urgent = Number(counts.urgent ?? 0);
         badge.hidden = pending <= 0;
         badge.textContent = pending > 0 ? String(pending) : '';
