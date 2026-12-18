@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sanctum-calendar-sdk"
+version = "0.1.0"
+description = "Python SDK and SMCP plugin for the Sanctum Calendar API"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["calendar_sdk*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["calendar_sdk", "smcp_plugin/calendar"]
+
+[tool.coverage.report]
+show_missing = true
