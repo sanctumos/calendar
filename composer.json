@@ -1,0 +1,27 @@
+{
+    "name": "sanctumos/sanctum-calendar",
+    "description": "Sanctum Calendar",
+    "license": "MIT",
+    "require": {},
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.9",
+        "phpunit/phpunit": "^11.5",
+        "symfony/process": "^7.2"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SanctumCalendar\\Tests\\": "tests/php/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {}
+    },
+    "scripts": {
+        "test:php": "@php vendor/bin/phpunit",
+        "test:php:unit": "@php vendor/bin/phpunit --testsuite unit",
+        "test:php:integration": "@php vendor/bin/phpunit --testsuite integration",
+        "test:php:e2e": "@php vendor/bin/phpunit --testsuite e2e",
+        "test:php:coverage": "@php -d pcov.enabled=1 vendor/bin/phpunit --coverage-text"
+    }
+}
