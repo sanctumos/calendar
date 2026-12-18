@@ -1,0 +1,14 @@
+/vendor/
+/db/*.db
+/db/*.db-wal
+/db/*.db-shm
+/db/*.sqlite*
+/logs/
+/.phpunit.cache/
+/.phpunit.result.cache
+/.pytest_cache/
+/__pycache__/
+*.pyc
+/coverage/
+/artifacts/
+.env
