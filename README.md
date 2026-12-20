@@ -1,12 +1,47 @@
 # Sanctum Calendar
 
-Agent-first, self-hosted PHP 8.3 + SQLite calendar, scheduling policy engine, public booking links, and `Ask Amy` scheduling surface for Sanctum OS.
+Agent-first, self-hosted calendar for the Sanctum Productivity Suite. PHP 8.3 + SQLite, no framework. Humans keep the calendar; agents propose; you decide.
 
-- **Board:** DSC Tasks Project #89 (`Sanctum Productivity Suite`)
-- **Architecture & Build Plan:** Tasks Doc #1996
-- **Related Persona:** Project #71 (`Amy`, Doc #1469)
+- **Board:** [DSC Tasks project #89](https://tasks.decisionsciencecorp.com/admin/project.php?id=89) (`Sanctum Productivity Suite`)
+- **Architecture & build plan:** Tasks Doc #1996
+- **Related persona:** Project #71 (`Amy`, Doc #1469)
+- **Repo:** [github.com/sanctumos/calendar](https://github.com/sanctumos/calendar)
 
-Docs: [HTTP API](docs/api.md) · [Agent policies](docs/agent-policies.md) · [Architecture](docs/architecture.md) · [Visual spec](docs/VISUAL-SPEC.md) · [SMCP plugin](smcp_plugin/calendar/README.md)
+![Week view in the hey skin](docs/screenshots/week-hey-desktop.png)
+
+*Week view (`hey` skin). Personal and Client Calls calendars, a tentative hold, and an external busy overlay.*
+
+## Licensing
+
+- **All code** in this repository is licensed under the **GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)**. See [LICENSE](LICENSE).
+- **All other content** (documentation, screenshots, and any non-code material) is licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. See [LICENSE-DOCS](LICENSE-DOCS).
+
+## What you can do
+
+* **Calendar** — day, week, month, and agenda views; multiple calendars; working hours; recurrence.
+* **Proposals** — agents ask, you Approve / Edit & Approve / Reject, one at a time. Holds expire; slots in the past cannot be proposed.
+* **Public booking** — share a booking-type link. Guests pick a slot; you get the event. The public page is neutral (it does not wear your admin skin).
+* **External busy** — subscribe to a read-only `.ics` feed. Titles stay private; the grid shows Busy.
+* **Agents** — five permission levels, deny by default. See [docs/agent-policies.md](docs/agent-policies.md).
+* **Ask Amy** — in-app scheduling chat over a pull bridge. The server never calls out.
+* **Four Sanctum skins** — `hey`, `ledger`, `brutalist`, `obsidian`. Same slugs as Notes, Tasks, CRM, and Invoicing.
+
+Operator and user steps: [docs/user-guide.md](docs/user-guide.md). Every doc: [docs/README.md](docs/README.md).
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Proposals inbox](docs/screenshots/proposals-hey-desktop.png) | ![Ask Amy drawer](docs/screenshots/ask-amy-desktop.png) |
+| Proposals — agents ask, you decide one at a time. | Ask Amy — schedule questions from the week view. |
+| ![Public booking confirmation](docs/screenshots/public-book-confirmed.png) | ![Mobile agenda](docs/screenshots/agenda-hey-mobile.png) |
+| Public booking confirmation, guest and host timezones. | Mobile agenda (`hey`, 390×844). |
+| ![Obsidian week](docs/screenshots/week-obsidian-desktop.png) | ![Ledger week](docs/screenshots/week-ledger-desktop.png) |
+| Week view, `obsidian`. | Week view, `ledger`. |
+| ![Brutalist week](docs/screenshots/week-brutalist-desktop.png) | |
+| Week view, `brutalist`. | |
+
+Captures are from a local `php -S` session of this repo (`tools/design-smoke/verify.py`), not a public hostname. Visual E (does it look right to you) is Mark's call.
 
 ## Quick start (local)
 
@@ -39,6 +74,12 @@ composer test:php:coverage             # needs pcov: php -d pcov.enabled=1 vendo
 # Python SDK + SMCP plugin (spins up an ephemeral `php -S` against a temp DB)
 pip install -e '.[dev]'
 pytest tests/python --cov=calendar_sdk --cov=smcp_plugin/calendar --cov-report=term-missing
+```
+
+Visual smoke (Python Playwright, ephemeral `php -S`, seed dates always a future Wednesday):
+
+```bash
+/path/to/venv/bin/python tools/design-smoke/verify.py --out /tmp/sanctum-calendar-smoke
 ```
 
 ## Python SDK
@@ -94,3 +135,7 @@ All three are CLI-only, idempotent and print a one-line JSON summary:
 * One SQLite file per host. Run the cron jobs above as the same user as PHP-FPM so WAL files (`-wal`, `-shm`) stay owned consistently. For several virtual hosts give each its own `CALENDAR_DB_PATH` and `CALENDAR_CRYPTO_KEY` (via `fastcgi_param` or pool `env[...]`).
 * Run `tools/bootstrap-admin.php` once per host; back up `db/calendar.db` with `sqlite3 .backup` (not a plain file copy while writing).
 * Set `CALENDAR_AMY_BRIDGE_POLL_SECRET` on the host and give the same secret to the Broca worker to enable Ask Amy.
+
+## Docs
+
+[docs/README.md](docs/README.md) · [user guide](docs/user-guide.md) · [HTTP API](docs/api.md) · [agent policies](docs/agent-policies.md) · [architecture](docs/architecture.md) · [visual spec](docs/VISUAL-SPEC.md) · [SMCP plugin](smcp_plugin/calendar/README.md)

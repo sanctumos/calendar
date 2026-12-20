@@ -2,6 +2,8 @@
 
 Sanctum Calendar is a small, dependency-free **PHP 8.3 + SQLite** application: no framework, no Node, no build step. It is agent-first: every UI action is also an API call that an AI agent can make under a human-controlled policy.
 
+Operator walkthrough: [user-guide.md](user-guide.md). Code is [AGPL-3.0-or-later](../LICENSE); docs and screenshots are [CC BY-SA 4.0](../LICENSE-DOCS).
+
 ```
  Browser (Bootstrap 5 + vanilla ES modules)     Agents / scripts            Guests
             │ session + CSRF                   │ X-API-Key                   │ public

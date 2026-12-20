@@ -1,7 +1,7 @@
 {
     "name": "sanctumos/calendar",
     "description": "Sanctum Calendar",
-    "license": "MIT",
+    "license": "AGPL-3.0-or-later",
     "require": {},
     "require-dev": {
         "guzzlehttp/guzzle": "^7.9",

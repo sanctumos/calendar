@@ -23,6 +23,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -30,6 +31,20 @@ from playwright.sync_api import sync_playwright
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SKINS = ("hey", "ledger", "brutalist", "obsidian")
+
+
+def _seed_calendar_days() -> tuple[str, str]:
+    """Return (Wednesday, Tuesday) at least a week ahead so holds stay future and mid-week."""
+    today = datetime.now(timezone.utc).date()
+    days_until_wed = (2 - today.weekday()) % 7  # Wednesday == 2
+    if days_until_wed < 7:
+        days_until_wed += 7
+    main = today + timedelta(days=days_until_wed)
+    prev = main - timedelta(days=1)
+    return main.isoformat(), prev.isoformat()
+
+
+SEED_DAY, SEED_PREV_DAY = _seed_calendar_days()
 
 
 def _req_json(
@@ -78,13 +93,13 @@ def _seed(base: str, db_path: Path, opener: urllib.request.OpenerDirector) -> Di
         hdr,
     )["calendar"]
 
-    # Confirmed events on Dec 17-18, 2026
+    # Confirmed events on SEED_PREV_DAY / SEED_DAY (always in the future)
     for ev in [
         {
             "calendar_id": primary["id"],
             "title": "Product Standup",
-            "start_utc": "2026-12-18T15:00:00Z",
-            "end_utc": "2026-12-18T15:45:00Z",
+            "start_utc": f"{SEED_DAY}T15:00:00Z",
+            "end_utc": f"{SEED_DAY}T15:45:00Z",
             "event_timezone": "America/Chicago",
             "location": "Sanctum Meet",
             "description": "Release gate check-in.",
@@ -92,15 +107,15 @@ def _seed(base: str, db_path: Path, opener: urllib.request.OpenerDirector) -> Di
         {
             "calendar_id": work["id"],
             "title": "Loren Architecture Review",
-            "start_utc": "2026-12-18T17:00:00Z",
-            "end_utc": "2026-12-18T18:00:00Z",
+            "start_utc": f"{SEED_DAY}T17:00:00Z",
+            "end_utc": f"{SEED_DAY}T18:00:00Z",
             "event_timezone": "America/Chicago",
         },
         {
             "calendar_id": primary["id"],
             "title": "Centa Dev Demo",
-            "start_utc": "2026-12-17T16:00:00Z",
-            "end_utc": "2026-12-17T17:00:00Z",
+            "start_utc": f"{SEED_PREV_DAY}T16:00:00Z",
+            "end_utc": f"{SEED_PREV_DAY}T17:00:00Z",
             "event_timezone": "America/Chicago",
         },
     ]:
@@ -169,8 +184,8 @@ def _seed(base: str, db_path: Path, opener: urllib.request.OpenerDirector) -> Di
             "calendar_id": primary["id"],
             "action": "create",
             "title": "Intro Call w/ Jason",
-            "start_utc": "2026-12-18T19:00:00Z",
-            "end_utc": "2026-12-18T19:45:00Z",
+            "start_utc": f"{SEED_DAY}T19:00:00Z",
+            "end_utc": f"{SEED_DAY}T19:45:00Z",
             "event_timezone": "America/Chicago",
             "create_hold": True,
             "reason": "Jason asked via email for Friday afternoon.",
@@ -185,12 +200,12 @@ def _seed(base: str, db_path: Path, opener: urllib.request.OpenerDirector) -> Di
     conn.execute("UPDATE users SET timezone='America/Chicago', skin_slug='hey' WHERE username='mark'")
     cur = conn.execute(
         "INSERT INTO external_feeds (owner_user_id, name, url_ciphertext, url_masked, include_in_freebusy, is_active, last_status, last_synced_at, created_at, updated_at) "
-        "VALUES (1, 'Personal Google', 'enc', 'https://calendar.google.com/***', 1, 1, 'ok', '2026-12-18T06:00:00Z', '2026-12-18T00:00:00Z', '2026-12-18T00:00:00Z')"
+        f"VALUES (1, 'Personal Google', 'enc', 'https://calendar.google.com/***', 1, 1, 'ok', '{SEED_DAY}T06:00:00Z', '{SEED_DAY}T00:00:00Z', '{SEED_DAY}T00:00:00Z')"
     )
     fid = cur.lastrowid
     conn.execute(
         "INSERT INTO external_busy_blocks (feed_id, event_uid, starts_at, ends_at, summary, transparency, synced_at) "
-        "VALUES (?, 'ext-1', '2026-12-18T21:00:00Z', '2026-12-18T22:00:00Z', 'Dentist', 'opaque', '2026-12-18T00:00:00Z')",
+        f"VALUES (?, 'ext-1', '{SEED_DAY}T21:00:00Z', '{SEED_DAY}T22:00:00Z', 'Dentist', 'opaque', '{SEED_DAY}T00:00:00Z')",
         (fid,),
     )
     conn.commit()
@@ -278,7 +293,7 @@ def run_smoke(out_dir: Path) -> Dict[str, Any]:
                     # Cross-skin Calendar verification (all 4 skins)
                     for skin in SKINS:
                         page.goto(
-                            f"{base}/admin/index.php?view=week&date=2026-12-18&preview_skin={skin}",
+                            f"{base}/admin/index.php?view=week&date={SEED_DAY}&preview_skin={skin}",
                             wait_until="networkidle",
                         )
                         page.wait_for_selector(".cal-ev", timeout=8000)
@@ -290,7 +305,7 @@ def run_smoke(out_dir: Path) -> Dict[str, Any]:
                     checks.append("all_4_skins_calendar_ok")
 
                     # Ask Amy bubble: open -> send -> mock worker reply -> verify visible -> close
-                    page.goto(f"{base}/admin/index.php?view=week&date=2026-12-18", wait_until="networkidle")
+                    page.goto(f"{base}/admin/index.php?view=week&date={SEED_DAY}", wait_until="networkidle")
                     page.wait_for_function("typeof window.calOpenAmy === 'function'", timeout=8000)
                     page.click(".cal-amy-bubble")
                     page.wait_for_selector("#cal-drawer.show .cal-amy-form textarea", timeout=8000)
@@ -408,7 +423,7 @@ def run_smoke(out_dir: Path) -> Dict[str, Any]:
 
                     for skin in SKINS:
                         mpage.goto(
-                            f"{base}/admin/index.php?date=2026-12-18&preview_skin={skin}",
+                            f"{base}/admin/index.php?date={SEED_DAY}&preview_skin={skin}",
                             wait_until="networkidle",
                         )
                         mpage.wait_for_selector(".cal-agenda", timeout=8000)
